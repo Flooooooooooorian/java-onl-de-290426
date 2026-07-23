@@ -22,4 +22,16 @@ public class ShopService {
                 .filter(order -> order.status().equals(orderStatus))
                 .toList();
     }
+
+    public Order updateOrder(String orderId, OrderStatus status) {
+        Order orderById = orderRepo.getOrderById(orderId)
+                .orElseThrow(() -> new NoSuchElementException("Order with id: " + orderId + " does not exists!"));
+
+        Order updatedOrder = orderById.withStatus(status);
+
+        orderRepo.removeOrder(orderId);
+        orderRepo.addOrder(updatedOrder);
+
+        return updatedOrder;
+    }
 }
