@@ -33,4 +33,30 @@ class ShopServiceTest {
         //THEN
         assertNull(actual);
     }
+
+    @Test
+    void getAllOrdersByStatus() {
+        //GIVEN
+        ShopService shopService = new ShopService();
+        Order o1 = shopService.addOrder(List.of("1"));
+
+        //WHEN
+        List<Order> actual = shopService.getAllOrdersByStatus(OrderStatus.PROCESSING);
+
+        //THEN
+        assertEquals(List.of(o1), actual);
+    }
+
+    @Test
+    void getAllOrdersByStatus_returnEmtpyList() {
+        //GIVEN
+        ShopService shopService = new ShopService();
+        Order o1 = shopService.addOrder(List.of("1"));
+
+        //WHEN
+        List<Order> actual = shopService.getAllOrdersByStatus(OrderStatus.COMPLETED);
+
+        //THEN
+        assertEquals(List.of(), actual);
+    }
 }
